@@ -1,0 +1,7 @@
+# Filled-in copies with real proxies or passwords stay on your machine.
+wrangler.jsonc.local
+**/wrangler.jsonc.local
+*.local.sh
+*.local.txt
+__pycache__/
+*.png

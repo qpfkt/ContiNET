@@ -1,0 +1,18 @@
+name: Managed VPN servers
+on:
+  push:
+    paths: ['src/**', 'setup.sh', 'platform/fleet.mjs', 'platform/tests/*fleet*', '.github/workflows/fleet.yml']
+  pull_request:
+    paths: ['src/**', 'setup.sh', 'platform/fleet.mjs', 'platform/tests/*fleet*', '.github/workflows/fleet.yml']
+permissions:
+  contents: read
+jobs:
+  isolated-fleet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+      - run: sh build.sh && bash -n setup.sh && git diff --exit-code -- setup.sh
+      - run: python3 -B -m unittest discover -s platform/tests -p 'test_*.py'
+      - run: docker build -f platform/tests/fleet.Dockerfile -t continet-fleet .
+      - run: docker run --rm --network none --cap-drop ALL --add-host fixture.example.test:127.0.0.1 continet-fleet

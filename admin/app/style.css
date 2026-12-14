@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@theme inline {
+  --color-line: var(--line);
+  --color-soft: var(--soft);
+}
+main {
+  --line: #e6e2dc;
+  --soft: #f3eee9;
+  --card: white;
+  --muted: #605e59;
+  background: #f6f4f1;
+  color: #1d2330;
+  min-height: 100dvh;
+  font-family: system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
+main.dark {
+  color-scheme: dark;
+  --line: #34494e;
+  --soft: #23383d;
+  --card: #15262c;
+  --muted: #afc4ca;
+  background: #0d191e;
+  color: #eefafa;
+}
+section,
+aside {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  padding: clamp(1rem, 3vw, 1.75rem);
+  margin-bottom: 1rem;
+  box-shadow: 0 3px 8px #08282b06;
+}
+aside {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 2;
+  border-left: 4px solid #14b8a6;
+  cursor: pointer;
+}
+h1 {
+  font-size: 1.75rem;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+p {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0.3rem 0;
+}
+article + article {
+  border-top: 1px solid var(--line);
+  padding-top: 1.3rem;
+  margin-top: 1.3rem;
+}
+form,
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  align-items: center;
+}
+form {
+  margin-top: 1rem;
+  align-items: end;
+}
+label,
+summary {
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+form label {
+  flex: 1 1 11rem;
+  min-width: 0;
+}
+input:not([type="checkbox"]) {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  min-width: 0;
+  width: 100%;
+  display: block;
+  padding: 0.5rem;
+  font-size: 1rem;
+}
+input[type="checkbox"] {
+  width: 1rem;
+  height: 1rem;
+  vertical-align: middle;
+}
+progress,
+input {
+  accent-color: #c8402a;
+}
+progress {
+  display: block;
+  width: 100%;
+  height: 0.65rem;
+}
+details {
+  margin: 1rem 0;
+}
+@media (max-width: 600px) {
+  .row > div {
+    flex-basis: 100%;
+  }
+  form label {
+    flex-basis: 100%;
+  }
+}

@@ -1,0 +1,33 @@
+name: Admin panel
+on:
+  push:
+    paths: ['admin/**', 'src/**', 'setup.sh', '.github/workflows/admin.yml']
+  pull_request:
+    paths: ['admin/**', 'src/**', 'setup.sh', '.github/workflows/admin.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: npm ci --no-audit
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run e2e
+      - run: npx wrangler deploy --dry-run
+      - run: npx wrangler deploy --env staging --dry-run
+      - run: cd .. && sh build.sh && git diff --exit-code -- setup.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: continet-build
+          path: |
+            admin/out
+            setup.sh
